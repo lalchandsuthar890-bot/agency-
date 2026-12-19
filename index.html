@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha Media Agency | USA Meta Agency Ad Accounts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070b;
+      --card-bg: rgba(18, 18, 28, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --grad: linear-gradient(135deg, #ff3b30 0%, #ff7b00 50%, #9b51e0 100%);
+      --glow-red: rgba(255, 59, 48, 0.25);
+      --glow-purple: rgba(155, 81, 224, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient Neon Glows */
+    .bg-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-1 { top: -120px; left: -100px; background: var(--glow-red); }
+    .glow-2 { bottom: -150px; right: -100px; background: var(--glow-purple); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 11, 0.75);
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--grad);
+      box-shadow: 0 0 12px #ff5e00;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 85, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(155, 81, 224, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 90px 0 60px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 123, 0, 0.12);
+      color: #ff9c40;
+      border: 1px solid rgba(255, 123, 0, 0.3);
+      margin-bottom: 20px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 30%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 56px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    section { padding: 70px 0; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-header p { color: var(--muted); }
+
+    /* Product Card */
+    .product-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 123, 0, 0.35);
+      border-radius: 24px;
+      padding: 36px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 59, 48, 0.12);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: -14px;
+      right: 28px;
+      background: var(--grad);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .product-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 14px 0 24px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .product-price span {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .specs-list {
+      list-style: none;
+      margin-bottom: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .specs-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.96rem;
+    }
+
+    .specs-list li span:first-child { color: var(--muted); }
+    .specs-list li span:last-child { font-weight: 600; color: #fff; }
+
+    /* Payment Box */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .pay-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .pay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .pay-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(155, 81, 224, 0.2);
+      color: #d8b4fe;
+      border: 1px solid rgba(155, 81, 224, 0.35);
+    }
+
+    .address-box {
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: monospace;
+      font-size: 0.86rem;
+      word-break: break-all;
+      color: #e5e7eb;
+      margin-bottom: 14px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .pay-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 18px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease, padding 0.25s ease;
+      padding: 0 22px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .faq-item.active .faq-a {
+      max-height: 180px;
+      padding: 0 22px 18px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .credit {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) { display: none; }
+      .product-card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <nav class="container">
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      Alpha Media Agency
+    </a>
+    <div class="nav-links">
+      <a href="#account">Account</a>
+      <a href="#payment">Payment</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://t.me/ALPHA_BHAI_09" target="_blank" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">Order on Telegram</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge">USA Region • $500+ Daily Spending Limit</span>
+      <h1>Scale Ads Faster with <span>Meta Agency Accounts</span></h1>
+      <p>Built for serious media buyers. High-trust USA agency ad accounts with flat 4% top-up fee, $50 minimum top-up, and 5x replacement protection.</p>
+      <div class="hero-actions">
+        <a href="https://t.me/ALPHA_BHAI_09" target="_blank" class="btn btn-primary">Get Started on Telegram</a>
+        <a href="#payment" class="btn btn-outline">View Crypto Payment</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>$500+</h3>
+          <p>Daily Spending Limit</p>
+        </div>
+        <div class="stat-card">
+          <h3>4%</h3>
+          <p>Flat Top-Up Fee</p>
+        </div>
+        <div class="stat-card">
+          <h3>$50</h3>
+          <p>Minimum Top-Up</p>
+        </div>
+        <div class="stat-card">
+          <h3>5x</h3>
+          <p>Account Replacements</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Product Showcase -->
+    <section id="account">
+      <div class="section-header">
+        <h2>Agency Ad Account</h2>
+        <p>One dedicated, high-performance plan—no clutter.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-tag">Most Popular</div>
+        <div class="product-title">USA Meta Agency Ad Account</div>
+        <div class="product-price">$1000 <span>/ setup</span></div>
+
+        <ul class="specs-list">
+          <li><span>Region</span> <span>United States (USA)</span></li>
+          <li><span>Daily Spending Limit</span> <span>$500+ / Day</span></li>
+          <li><span>Top-Up Fee</span> <span>4% Flat</span></li>
+          <li><span>Minimum Top-Up</span> <span>$50</span></li>
+          <li><span>Replacement Guarantee</span> <span>5 Times</span></li>
+          <li><span>Payment Accepted</span> <span>Crypto / USDT Only</span></li>
+          <li><span>Support</span> <span>24/7 via Telegram</span></li>
+        </ul>
+
+        <a href="https://t.me/ALPHA_BHAI_09" target="_blank" class="btn btn-primary" style="width: 100%;">Buy Now on Telegram (@ALPHA_BHAI_09)</a>
+      </div>
+    </section>
+
+    <!-- Payment Details -->
+    <section id="payment">
+      <div class="section-header">
+        <h2>Crypto / USDT Payment Only</h2>
+        <p>Send payment to either wallet below and share the screenshot/TXID on Telegram.</p>
+      </div>
+
+      <div class="payment-grid">
+        <div class="pay-card">
+          <div class="pay-header">
+            <h3>USDT (BEP20)</h3>
+            <span class="pay-badge">BSC Network</span>
+          </div>
+          <div class="address-box" id="bep20-addr">0xDEFC6E7Ce3A2245E1920C85669d95f33e1249aab</div>
+          <button class="copy-btn" onclick="copyAddr('bep20-addr', this)">Copy BEP20 Address</button>
+        </div>
+
+        <div class="pay-card">
+          <div class="pay-header">
+            <h3>USDT (TRC20)</h3>
+            <span class="pay-badge">TRON Network</span>
+          </div>
+          <div class="address-box" id="trc20-addr">TWJFQu9cbfP3SDTHca8TYz81xDCbi6ebZW</div>
+          <button class="copy-btn" onclick="copyAddr('trc20-addr', this)">Copy TRC20 Address</button>
+        </div>
+      </div>
+
+      <p class="pay-note">Always double-check the network before sending. After payment, message <a href="https://t.me/ALPHA_BHAI_09" target="_blank" style="color: #ff9c40; text-decoration: none; font-weight: 600;">@ALPHA_BHAI_09</a> on Telegram with your TXID for account setup.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-header">
+        <h2>Quick Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">How does the 4% top-up fee work? <span>+</span></button>
+          <div class="faq-a">On every ad spend top-up, a flat 4% service fee applies. The minimum top-up amount is $50 per transaction.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What does 5x replacement mean? <span>+</span></button>
+          <div class="faq-a">If your account faces an unexpected restriction, you get up to 5 replacements so your campaigns keep running smoothly.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Which payment methods are accepted? <span>+</span></button>
+          <div class="faq-a">We strictly accept Crypto / USDT payments only via BEP20 or TRC20 networks.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do I receive my account after paying? <span>+</span></button>
+          <div class="faq-a">Send your transaction hash (TXID) or payment screenshot to @ALPHA_BHAI_09 on Telegram for quick verification and delivery.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Alpha Media Agency • Direct Support: <a href="https://t.me/ALPHA_BHAI_09" target="_blank" style="color: #fff; text-decoration: none;">@ALPHA_BHAI_09</a></p>
+      <div class="credit">MADE BY TENGEN</div>
+    </div>
+  </footer>
+
+  <script>
+    function copyAddr(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'Copied ✓';
+        setTimeout(() => btn.innerText = old, 1800);
+      });
+    }
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('active');
+        btn.querySelector('span').innerText = item.classList.contains('active') ? '−' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
